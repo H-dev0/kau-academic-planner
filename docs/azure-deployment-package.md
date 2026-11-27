@@ -23,7 +23,16 @@ web.config
 data/validated/kau_accounting.json
 web/index.html
 web/styles.css
+web/design.css
 web/app.js
+web/design-motion.js
+web/fonts/alexandria-arabic.woff2
+web/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2
+web/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2
+web/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2
+web/fonts/ibm-plex-sans-latin-400-normal.woff2
+web/fonts/ibm-plex-sans-latin-600-normal.woff2
+web/fonts/ibm-plex-sans-latin-700-normal.woff2
 web/level-normalization.js
 web/progress-migration.js
 web/credit-display.js
@@ -43,7 +52,8 @@ The staged package is checked with Node syntax validation, JSON parsing, an exac
 file allowlist, expected program counts and coverage states, and local HTTP/API
 smoke tests covering all supported programs, representative read-only and
 catalog-only programs, Accounting, Finance, the 20 imported programs, and the
-elective-group browser module. Local `/.auth/me` returning 404 is expected when
+elective-group browser module. The smoke test also requires the approved CSS,
+motion script, and a valid font to be served from the staged package. Local `/.auth/me` returning 404 is expected when
 Azure Easy Auth is absent.
 
 The external JSON manifest records the source commit, UTC build timestamp,

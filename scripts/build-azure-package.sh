@@ -27,11 +27,12 @@ repo_root="$(git -C "$expected_root" rev-parse --show-toplevel 2>/dev/null)" || 
   echo "Not inside the expected Git repository." >&2
   exit 1
 }
+repo_root="$(cd -- "$repo_root" && pwd -P)"
 [[ "$repo_root" == "$expected_root" ]] || {
   echo "Refusing unexpected repository root: $repo_root" >&2
   exit 1
 }
-[[ "$(node -p "require('$repo_root/package.json').name")" == "kau-course-planner" ]] || {
+[[ "$(cd -- "$repo_root" && node -p "require('./package.json').name")" == "kau-course-planner" ]] || {
   echo "Refusing repository with an unexpected package identity." >&2
   exit 1
 }
@@ -44,7 +45,16 @@ allowlist=(
   data/validated/kau_accounting.json
   web/index.html
   web/styles.css
+  web/design.css
   web/app.js
+  web/design-motion.js
+  web/fonts/alexandria-arabic.woff2
+  web/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2
+  web/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2
+  web/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2
+  web/fonts/ibm-plex-sans-latin-400-normal.woff2
+  web/fonts/ibm-plex-sans-latin-600-normal.woff2
+  web/fonts/ibm-plex-sans-latin-700-normal.woff2
   web/level-normalization.js
   web/progress-migration.js
   web/credit-display.js
@@ -97,7 +107,15 @@ cleanup() {
     kill "$server_pid" 2>/dev/null || true
     wait "$server_pid" 2>/dev/null || true
   fi
-  rm -rf -- "$temp_root"
+  temp_resolved="$(realpath -e -- "$temp_root" 2>/dev/null || true)"
+  tmp_resolved="$(realpath -e -- /tmp)"
+  if [[ "$temp_resolved" == "$tmp_resolved"/kau-azure-package.?????? ]]; then
+    if ! rm -rf -- "$temp_resolved"; then
+      echo "Temporary staged files could not be fully removed: $temp_resolved" >&2
+    fi
+  else
+    echo "Refusing to remove unexpected temporary path: $temp_root" >&2
+  fi
   exit "$status"
 }
 trap cleanup EXIT INT TERM
@@ -111,6 +129,7 @@ done
 node --check "$stage_dir/server.js"
 node --check "$stage_dir/azure-iisnode-entrypoint.js"
 node --check "$stage_dir/web/app.js"
+node --check "$stage_dir/web/design-motion.js"
 node --check "$stage_dir/web/level-normalization.js"
 node --check "$stage_dir/web/progress-migration.js"
 node --check "$stage_dir/web/credit-display.js"
@@ -124,7 +143,7 @@ from pathlib import Path
 
 stage = Path(os.environ["STAGE_DIR"])
 expected = Path(os.environ["EXPECTED_LIST"]).read_text(encoding="utf-8").splitlines()
-actual = sorted(str(path.relative_to(stage)) for path in stage.rglob("*") if path.is_file())
+actual = sorted(path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file())
 if actual != expected:
     raise SystemExit(f"staged allowlist mismatch\nexpected={expected}\nactual={actual}")
 for path in stage.rglob("*.json"):
@@ -151,10 +170,7 @@ with socket.socket() as sock:
     print(sock.getsockname()[1])
 PY
 )"
-(
-  cd "$stage_dir"
-  PORT="$port" node -e "require('./azure-iisnode-entrypoint.js')" >"$server_log" 2>&1
-) &
+PORT="$port" node "$stage_dir/azure-iisnode-entrypoint.js" >"$server_log" 2>&1 &
 server_pid=$!
 base_url="http://127.0.0.1:$port"
 for _ in $(seq 1 100); do
@@ -206,6 +222,15 @@ homepage, _ = request("/")
 home_text = homepage.decode("utf-8").lower()
 if "nan" in home_text or ">null<" in home_text:
     raise AssertionError("visible null/NaN marker in homepage")
+if 'href="design.css"' not in home_text or 'src="design-motion.js"' not in home_text:
+    raise AssertionError("approved design assets are not referenced by the homepage")
+design_css, css_type = request("/design.css")
+design_motion, js_type = request("/design-motion.js")
+font, _ = request("/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2")
+if css_type != "text/css" or js_type != "application/javascript":
+    raise AssertionError("approved design assets have unexpected content types")
+if b".summaryIcon" not in design_css or b".summaryCard" not in design_motion or not font.startswith(b"wOF2"):
+    raise AssertionError("approved design assets are missing or invalid")
 registry_raw, _ = request("/api/programs")
 registry = json.loads(registry_raw)
 supported = [program for program in registry["programs"] if program.get("planner_available")]
@@ -307,12 +332,15 @@ import os
 from pathlib import Path
 stage = Path(os.environ["STAGE_DIR"])
 expected = Path(os.environ["EXPECTED_LIST"]).read_text(encoding="utf-8").splitlines()
-actual = sorted(str(path.relative_to(stage)) for path in stage.rglob("*") if path.is_file())
+actual = sorted(path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file())
 if actual != expected:
     raise SystemExit(f"staged files changed during smoke test: {actual}")
 PY
 
-rm -f -- "$artifact_path" "$manifest_path"
+[[ ! -e "$artifact_path" && ! -e "$manifest_path" ]] || {
+  echo "Refusing to overwrite an existing deployment artifact or manifest." >&2
+  exit 1
+}
 STAGE_DIR="$stage_dir" ARTIFACT_PATH="$artifact_path" SOURCE_EPOCH="$source_epoch" python3 - <<'PY'
 import datetime
 import os
