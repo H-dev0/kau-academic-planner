@@ -84,23 +84,24 @@
 
       <section class="homeSummary" aria-label="ملخص التقدم الدراسي">
         <article class="summaryCard summaryCreditsDone">
-          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 5l8 3.5-8 3.5-8-3.5Zm3 3v4.5c3 2 7 2 10 0v-4.5M20 9v6" /></svg></div>
+          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="motionCapTop" d="M4 8.5 12 5l8 3.5-8 3.5-8-3.5Z" /><path class="motionCapGown" d="M7 11.5v4.5c3 2 7 2 10 0v-4.5" /><path class="motionCapTassel" d="M20 9v6" /></svg></div>
           <div><span id="homeCreditsDoneLabel">الساعات المنجزة</span><strong id="homeCreditsCompleted">--</strong><small id="homeCreditsDoneUnit">ساعة</small></div>
         </article>
         <article class="summaryCard summaryCreditsLeft">
-          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-3-6.7" /></svg></div>
+          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7" /><path class="motionClockHour" d="M12 7v5" /><path class="motionClockMinute" d="M12 12l3 2" /></svg></div>
           <div><span id="homeCreditsLeftLabel">الساعات المتبقية</span><strong id="homeCreditsRemaining">--</strong><small id="homeCreditsLeftUnit">ساعة</small></div>
         </article>
         <article class="summaryCard summaryProgress">
           <div><span id="homeProgressLabel">نسبة الإنجاز</span><strong id="homeProgressValue">0%</strong></div>
+          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path class="motionProgressArc" pathLength="1" d="M12 4a8 8 0 0 1 8 8" /><path class="motionProgressArc motionProgressArcInner" pathLength="1" d="M12 8a4 4 0 0 1 4 4" /></svg></div>
           <div id="homeProgressBar" class="summaryProgressBar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
         </article>
         <article class="summaryCard summaryAvailable">
-          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Zm4 9 2 2 4-4" /></svg></div>
+          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" /><path class="motionRing motionRingOne" d="M7 3v3" /><path class="motionRing motionRingTwo" d="M17 3v3" /><path class="motionLeaf motionLeafFront" d="M5 10v9h14v-9" /><path class="motionLeaf motionLeafBack" d="M5 10v9h14v-9" /><path class="motionCheck" pathLength="1" d="m9 14 2 2 4-4" /></svg></div>
           <div><span id="homeAvailableLabel">المواد المتاحة</span><strong id="homeAvailableCount">0</strong><small id="homeAvailableUnit">مادة</small></div>
         </article>
         <article class="summaryCard summaryBlocked">
-          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10Zm6 4v2" /></svg></div>
+          <div class="summaryIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="motionShackle" d="M7 10V7a5 5 0 0 1 10 0v3" /><path class="motionLockBody" d="M6 10h12v10H6V10Z" /><path class="motionKeyhole" d="M12 14v2" /></svg></div>
           <div><span id="homeBlockedLabel">المواد المقفلة</span><strong id="homeBlockedCount">0</strong><small id="homeBlockedUnit">مادة</small></div>
         </article>
       </section>
@@ -336,7 +337,7 @@
 
       <section id="sources" class="sourceSection">
         <div class="sourceIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 8v5m0 4h.01M4.5 20h15a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0L2.8 17a2 2 0 0 0 1.7 3Z" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M4.5 20h15a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0L2.8 17a2 2 0 0 0 1.7 3Z" /><path class="motionAlertMark" pathLength="1" d="M12 8v5m0 4h.01" /></svg>
         </div>
         <div class="sourceCopy">
           <p class="eyebrow">مشروع طلابي مستقل</p>
@@ -347,7 +348,7 @@
       </section>
       <section id="feedback" class="feedbackSection" aria-labelledby="feedbackTitle">
         <div class="feedbackIcon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 5h6m-6 4h4" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /><path class="motionChatLine" pathLength="1" d="M9 9h6m-6 4h4" /></svg>
         </div>
         <div class="feedbackCopy">
           <p class="eyebrow">

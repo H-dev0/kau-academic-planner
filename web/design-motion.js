@@ -4,7 +4,7 @@
   const header = document.querySelector(".siteHeader");
   const menu = document.querySelector("#menuToggle");
   // The SVG transitions keep their current position when hover is interrupted.
-  for (const card of document.querySelectorAll(".featureCard")) {
+  for (const card of document.querySelectorAll(".featureCard, .summaryCard")) {
     let touchTimer;
     card.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "touch" && !reduced.matches) card.setAttribute("data-icon-active", "");

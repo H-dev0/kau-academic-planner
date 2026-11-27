@@ -77,11 +77,11 @@ html[lang="ar"] .skipLink [lang="en"], html[lang="en"] .skipLink [lang="ar"] { d
 .siteHeader .brandMark { box-shadow: none; }
 .siteHeader :is(.headerControl, .accountButton) { min-block-size: 44px; border-radius: var(--design-pill); }
 .siteHeader :is(.headerControl,.accountButton) { min-inline-size: 44px; }
-.siteHeader :is(.headerControl,.accountButton) { font-size: 14px; font-weight: 600; }
+.siteHeader :is(.headerControl,.accountButton) { font-size: 16px; font-weight: 600; }
 .siteHeader .headerControl:hover { background: var(--color-primary-soft); }
 .siteHeader .siteNav .navLink {
   min-block-size: 44px; border-radius: var(--design-pill);
-  color: var(--color-text); font-size: 15px; font-weight: 600;
+  color: var(--color-text); font-size: 16px; font-weight: 600;
 }
 .siteHeader .siteNav .navLink.active {
   background: var(--color-primary-soft); color: var(--design-interactive); box-shadow: none;
@@ -136,6 +136,7 @@ html[lang="ar"] .heroSection h1 { font-family: Alexandria, var(--font-arabic); }
   background: none; -webkit-text-fill-color: currentColor;
 }
 .heroSection .heroText { max-width: 54ch; color: #e0f2e8; font-size: 17px; line-height: 1.75; }
+.heroSection .eyebrow, .featureSection .sectionIntro .eyebrow { font-size: 14px; }
 .heroSection .heroActions { margin-block-start: 24px; }
 .heroSection .heroActions :is(.primaryLink,.secondaryLink) {
   border-radius: var(--design-pill); min-block-size: 52px; padding-inline: 23px; box-shadow: none;
@@ -195,6 +196,31 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
 }
 .homeSummary .summaryCard::after { display: none; }
 .homeSummary .summaryCard strong { font-family: var(--font-english); font-variant-numeric: tabular-nums; }
+.homeSummary .summaryCard span:not(.summaryIcon) { font-size: 16px; line-height: 1.4; }
+.homeSummary .summaryCard small { font-size: 14px; }
+.homeSummary .summaryProgress .summaryIcon { grid-column: 1; grid-row: 1; }
+.homeSummary .summaryIcon svg { transform: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.homeSummary .summaryCard:hover .summaryIcon, .homeSummary .summaryCard:hover .summaryIcon svg { transform: none; }
+.summaryIcon .motionCapTop, .summaryIcon .motionCapGown, .summaryIcon .motionCapTassel,
+.summaryIcon .motionClockHour, .summaryIcon .motionClockMinute, .summaryIcon .motionProgressArc { transition: transform 350ms var(--design-ease), stroke-dashoffset 350ms var(--design-ease), opacity 200ms ease; }
+.summaryIcon .motionCapTop { transform: translateY(var(--cap-lift, 0)); }
+.summaryIcon .motionCapGown { transform: translateY(var(--gown-lift, 0)); }
+.summaryIcon .motionCapTassel { transform-origin: 20px 9px; transform: rotate(var(--tassel-swing, 0deg)); }
+.summaryIcon .motionClockHour, .summaryIcon .motionClockMinute { transform-origin: 12px 12px; }
+.summaryIcon .motionClockHour { transform: rotate(var(--hour-turn, 0deg)); }
+.summaryIcon .motionClockMinute { transform: rotate(var(--minute-turn, 0deg)); }
+.summaryIcon .motionProgressArc { stroke-width: 2; stroke-dasharray: 1 2; stroke-dashoffset: var(--progress-arc-offset, 1); }
+.summaryProgress[data-icon-active] .motionProgressArcInner { transition-delay: 90ms; }
+.summaryIcon .motionLeaf { transform-origin: 12px 10px; }
+.summaryIcon .motionLockBody { fill: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .summaryCreditsDone[data-icon-active] .summaryIcon { --cap-lift: -1.8px; --gown-lift: .8px; --tassel-swing: 12deg; }
+  .summaryCreditsLeft[data-icon-active] .summaryIcon { --hour-turn: 30deg; --minute-turn: 110deg; }
+  .summaryProgress[data-icon-active] .summaryIcon { --progress-arc-offset: 0; }
+  .summaryAvailable[data-icon-active] .summaryIcon { --leaf-height: 0; --leaf-opacity: 0; --ring-y: 1px; --check-offset: 0; --check-opacity: 1; }
+  .summaryAvailable[data-icon-active] .motionCheck { transition-delay: 170ms; }
+  .summaryBlocked[data-icon-active] .summaryIcon { --shackle-y: -1.7px; }
+}
 .featureSection .sectionIntro h2::after, .plannerHeader h2::after {
   content: ""; display: block; inline-size: 44px; block-size: 3px;
   margin-block-start: 14px; border-radius: var(--design-pill); background: var(--design-accent);
@@ -223,12 +249,12 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
 .motionBarOne { --bar-length: .29; --bar-delay: var(--first-beat, 0ms); }
 .motionBarTwo { --bar-length: .4; --bar-delay: var(--second-beat, 0ms); }
 .motionBarThree { --bar-length: .55; --bar-delay: var(--third-beat, 0ms); }
-.featureIcon .motionCheck {
+.featureIcon .motionCheck, .summaryIcon .motionCheck {
   stroke-dasharray: 1 2; stroke-dashoffset: var(--check-offset, 1);
   opacity: var(--check-opacity, 0);
   transition: stroke-dashoffset 275ms var(--design-ease) var(--check-beat, 0ms), opacity 180ms ease var(--check-beat, 0ms);
 }
-.featureIcon .motionLeaf {
+.featureIcon .motionLeaf, .summaryIcon .motionLeaf {
   fill: var(--color-primary-soft); stroke-width: 1;
   transform-origin: 12px 10.5px;
   transform: scaleY(var(--leaf-height, 1));
@@ -236,17 +262,17 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
   transition: transform 300ms var(--design-ease) var(--leaf-delay, 0ms), opacity 240ms ease var(--leaf-delay, 0ms);
 }
 .motionLeafBack { --leaf-delay: var(--second-beat, 0ms); }
-.featureIcon .motionRing {
+.featureIcon .motionRing, .summaryIcon .motionRing {
   transform: translateY(var(--ring-y, 0));
   transition: transform 220ms var(--design-ease) var(--ring-delay, 0ms);
 }
 .motionRingTwo { --ring-delay: var(--first-beat, 0ms); }
-.featureIcon .motionShackle {
+.featureIcon .motionShackle, .summaryIcon .motionShackle {
   transform: translateY(var(--shackle-y, 0));
   transition: transform 310ms var(--design-ease);
 }
 .featureIcon .motionLockBody { fill: var(--color-primary-soft); }
-.featureIcon .motionKeyhole { opacity: var(--keyhole-opacity, 1); transition: opacity 130ms ease; }
+.featureIcon .motionKeyhole, .summaryIcon .motionKeyhole { opacity: var(--keyhole-opacity, 1); transition: opacity 130ms ease; }
 .featureIcon .motionLockCheck { transition-delay: var(--second-beat, 0ms); }
 @media (prefers-reduced-motion: no-preference) {
   .featureCard:is(:focus-within, :active) .featureIcon,
@@ -261,6 +287,25 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
 
 .plannerShell { --planner-radius: var(--design-radius); --planner-shadow: var(--design-shadow); }
 .plannerShell .plannerHeader h2 { font-size: 34px; letter-spacing: 0; }
+.plannerShell :is(.plannerHeader .eyebrow,.majorStrip .eyebrow,.panelHead .eyebrow,.plannerContext .eyebrow) { font-size: 14px; }
+.plannerShell :is(.plannerHeader > div > p:not(.eyebrow),.majorStrip .majorStatus,.degreeProgressCard .creditNote,.plannerFeedback) { font-size: 15px; line-height: 1.55; }
+.plannerShell :is(#plannerFacultyName,#plannerCourseMeta,#plannerCreditMeta,.majorStrip label,.selectField label,.searchBox label,.levelFilterField label) { font-size: 15px; }
+.plannerShell .majorStrip h3 { font-size: 18px; }
+.plannerShell .privacyNotice :is(strong,span:not(.privacyNoticeIcon)) { font-size: 16px; }
+.plannerShell .plannerOnboarding span:not(.stepNumber) { font-size: 15px; }
+.plannerShell :is(#degreeProgressLabel,#degreeProgressCourseLabel,.degreeCreditSummary span,.plannerMetrics .metric span) { font-size: 16px; }
+.plannerShell .degreeProgressCourseLabel { font-size: 14px !important; }
+.plannerShell :is(#creditNote,#courseCatalogSummary,#filterResultSummary) { font-size: 15px; line-height: 1.5; }
+.plannerShell :is(.panelHead h2,.listBlock h2,.studyPlanHeader strong) { font-size: 18px; }
+.plannerShell :is(.panelHead > span,.courseCatalogSummary,.contextTotalCount,.studyPlanHeader span) { font-size: 14px; }
+.plannerShell :is(.courseCatalog .panelHead .eyebrow,.contextHead .eyebrow,#contextTotalCount,.courseIdentityCell .meta,.courseItem .code) { font-size: 14px; }
+.plannerShell :is(.studyPlanTable th,.courseStatusBadge,.courseIdentityCell .code,.creditValue,.creditColumn) { font-size: 14px; }
+.plannerShell .creditUnit { font-size: 14px; }
+.plannerShell .plannerOnboarding .eyebrow { font-size: 14px; }
+.plannerShell :is(.compactEmptyState strong,.courseCatalog .note) { font-size: 16px; }
+.plannerShell .compactEmptyState span:not(.compactEmptyIcon) { font-size: 15px; }
+.plannerShell :is(.filterAllCount,.statusFilter span,.statusTab span) { font-size: 14px; }
+.plannerShell :is(button,#clearButton,.contextViewAll,.filterClearButton) { font-size: 16px; }
 .plannerShell :is(.majorStrip, .degreeProgressCard, .plannerOnboarding, .courseCatalog, .plannerContext) {
   border-color: var(--color-border); border-radius: var(--design-radius);
 }
@@ -277,15 +322,15 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
 .plannerShell select:not(:disabled):hover, .plannerShell input:not(:disabled):hover { border-color: var(--design-interactive); }
 .plannerShell .toolbarActions button, .plannerShell :is(.levelToggle,.statusFilter,.statusTab,.contextViewAll,.filterClearButton,.courseDetailsToggle) {
   min-block-size: 44px; border-radius: var(--design-pill);
-  font-size: 14px; font-weight: 600;
+  font-size: 16px; font-weight: 600;
 }
 .plannerShell :is(.plannerMetrics .metric strong,.degreeCreditSummary strong,.degreeProgressHead strong,.creditValue,.code) {
   font-family: var(--font-english); font-variant-numeric: tabular-nums; letter-spacing: 0;
 }
-.plannerShell .courseNameSecondary { font-family: var(--font-english); font-size: 12px; }
-.plannerShell .courseIdentityCell .courseNamePrimary { font-size: 14px; font-weight: 600; }
+.plannerShell .courseNameSecondary { font-family: var(--font-english); font-size: 15px; }
+.plannerShell .courseIdentityCell .courseNamePrimary { font-size: 17px; font-weight: 600; }
 .plannerShell .studyPlanHeader { background: var(--color-surface-muted); }
-.plannerShell .studyPlanHeader span { font-size: 12px; }
+.plannerShell .studyPlanHeader span { font-size: 14px; }
 .plannerShell .studyPlanTable { border-radius: var(--design-control); }
 .plannerShell .studyPlanTable tbody tr.selectedRow { background: var(--color-done-soft); }
 .plannerShell .studyPlanTable tbody tr:focus-within { background: var(--color-primary-soft); }
@@ -307,6 +352,18 @@ html[dir="ltr"] .planSheet { transform: rotate(4deg); }
 html[lang="en"] .plannerLoading [lang="ar"], html[lang="ar"] .plannerLoading [lang="en"] { display: none; }
 .sourceSection, .feedbackSection { border-radius: var(--design-radius); }
 .sourceSection .secondaryLink, .feedbackSection .feedbackButton { font-size: 16px; font-weight: 700; }
+.sourceSection p:not(.eyebrow), .feedbackSection .feedbackCopy > p:not(.eyebrow) { font-size: 16px; line-height: 1.65; }
+.sourceSection .eyebrow, .feedbackSection .eyebrow { font-size: 14px; }
+.siteFooter .footerIdentity strong { font-size: 16px; }
+.siteFooter .footerIdentity small, .siteFooter .footerMeta p, .siteFooter .footerMeta > span { font-size: 14px; }
+.siteFooter .footerNav a { font-size: 16px; min-block-size: 44px; }
+.sourceIcon svg, .feedbackIcon svg { transform: none; }
+.sourceIcon .motionAlertMark, .feedbackIcon .motionChatLine { stroke-dasharray: 1 2; stroke-dashoffset: 0; transition: stroke-dashoffset 350ms var(--design-ease); }
+.sourceIcon .motionAlertMark { stroke-dashoffset: .8; }
+.feedbackIcon .motionChatLine { stroke-dashoffset: .4; }
+@media (prefers-reduced-motion: no-preference) {
+  .sourceSection:hover .motionAlertMark, .feedbackSection:hover .motionChatLine { stroke-dashoffset: 0; }
+}
 .feedbackSection .feedbackButton { border-radius: var(--design-pill); min-block-size: 44px; }
 
 @media (max-width: 900px) {
@@ -318,7 +375,7 @@ html[lang="en"] .plannerLoading [lang="ar"], html[lang="ar"] .plannerLoading [la
   .heroSection .heroInner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 12px; padding: 36px 16px 38px; }
   .heroSection .heroCopy { text-align: center; }
   .heroSection .heroCopy h1 { font-size: 38px; margin-block: 12px; }
-  .heroSection .heroText { margin-inline: auto; font-size: 15px; }
+  .heroSection .heroText { margin-inline: auto; font-size: 16px; }
   .heroSection .heroActions { justify-content: center; margin-block-start: 16px; gap: 8px; }
   .heroSection .heroActions :is(.primaryLink,.secondaryLink) { padding-inline: 14px; min-block-size: 46px; }
   .planSheet { inline-size: min(100%, 240px); padding: 12px 15px; }
@@ -333,7 +390,7 @@ html[lang="en"] .plannerLoading [lang="ar"], html[lang="ar"] .plannerLoading [la
   .siteHeader .headerInner { width: 100%; padding-inline: 10px; }
   .siteHeader .brand { gap: 6px; }
   .siteHeader .brand small { display: none; }
-  .siteHeader .brand strong { font-size: 12px; white-space: normal; overflow: visible; line-height: 1.2; }
+  .siteHeader .brand strong { font-size: 14px; white-space: normal; overflow: visible; line-height: 1.2; }
   .siteHeader .brandMark { flex: 0 0 30px; inline-size: 30px; block-size: 30px; }
   .siteHeader .headerActions { gap: 3px; flex-shrink: 0; }
   .heroSection .heroCopy h1 { font-size: 32px; }
