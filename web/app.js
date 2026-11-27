@@ -728,7 +728,7 @@ function setupMajorSelect() {
     const shortName = shortProgramName(localizedProgramName(program));
     const degree = localizedDegreeLevel(program);
     const baseLabel = degree ? shortName + " — " + degree : shortName;
-    const unavailableLabel = isOfficialPlanViewProgram(program)
+    const unavailableLabel = program.official_plan_view_available || isOfficialPlanViewProgram(program)
       ? textFor("officialPlanView")
       : textFor("catalogCoverage");
     option.textContent = program.catalog_status === "catalog-only" ? baseLabel + " — " + unavailableLabel : baseLabel;
@@ -1261,7 +1261,8 @@ function renderChecklist(plan = buildPlan()) {
           ${collapsed ? textFor("show") : textFor("hide")}
         </button>
       </div>
-      <table id="${tableId}" ${collapsed ? "hidden" : ""}>
+      <div class="levelBody" id="${tableId}" ${collapsed ? "hidden" : ""}>
+      <table>
         <thead>
           <tr>
             <th class="doneColumn">${textFor("done")}</th>
@@ -1273,13 +1274,31 @@ function renderChecklist(plan = buildPlan()) {
         </thead>
         <tbody></tbody>
       </table>
+      </div>
     `;
 
     const toggle = tableBlock.querySelector(".levelToggle");
+    const levelBody = tableBlock.querySelector(".levelBody");
+    let levelAnimation;
     toggle.addEventListener("click", () => {
-      if (state.collapsedLevels.has(level)) state.collapsedLevels.delete(level);
+      const expand = state.collapsedLevels.has(level);
+      if (expand) state.collapsedLevels.delete(level);
       else state.collapsedLevels.add(level);
-      renderChecklist();
+      toggle.setAttribute("aria-expanded", String(expand));
+      toggle.textContent = expand ? textFor("hide") : textFor("show");
+      const currentHeight = levelBody.getBoundingClientRect().height;
+      levelAnimation?.cancel();
+      levelBody.inert = !expand;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !levelBody.animate) {
+        levelBody.hidden = !expand;
+        return;
+      }
+      levelBody.hidden = false;
+      levelAnimation = levelBody.animate(
+        [{ height: `${currentHeight}px`, overflow: "clip" }, { height: `${expand ? levelBody.scrollHeight : 0}px`, overflow: "clip" }],
+        { duration: 240, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+      levelAnimation.onfinish = () => { levelBody.hidden = !expand; };
     });
 
     const body = tableBlock.querySelector("tbody");
@@ -1305,7 +1324,16 @@ function renderChecklist(plan = buildPlan()) {
           ? `Mark ${course.course_code} completed`
           : `تحديد ${course.course_code} كمقرر مجتاز`,
       );
-      checkbox.addEventListener("change", () => setCompleted(code, checkbox.checked));
+      checkbox.addEventListener("change", () => {
+        const restoreFocus = document.activeElement === checkbox;
+        setCompleted(code, checkbox.checked);
+        const updatedRow = courseChecklist.querySelector(`[data-course-code="${CSS.escape(code)}"]`);
+        const updatedCheckbox = updatedRow?.querySelector('input[type="checkbox"]');
+        if (restoreFocus) (updatedCheckbox || searchInput)?.focus({ preventScroll: true });
+        if (checkbox.checked && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          updatedRow?.animate?.([{ outline: "2px solid var(--design-interactive)", outlineOffset: "-2px" }, { outline: "2px solid transparent", outlineOffset: "-2px" }], { duration: 380 });
+        }
+      });
 
       const doneCell = document.createElement("td");
       doneCell.className = "doneColumn";
@@ -1871,6 +1899,7 @@ function render() {
       : totalCreditDisplay.value + " " + text.credit;
 
   progressText.textContent = `${percent}%`;
+  progressText.closest(".planSheet")?.style.setProperty("--sheet-progress", `${percent}%`);
   if (degreeProgressValue) degreeProgressValue.textContent = `${percent}%`;
   if (degreeProgressCourseLabel) degreeProgressCourseLabel.textContent = creditDisplay.courseCompletionDisplay(
     state.program, progressMetrics, plan.completed.length, total, currentLanguageSafe(),
@@ -1996,7 +2025,8 @@ facultySelect.addEventListener("change", async () => {
 
 async function loadProgramDetails(majorId) {
   const summary = state.programs.get(majorId);
-  if (!summary || summary.catalog_status === "catalog-only" || state.hydratedPrograms.has(majorId)) {
+  if (!summary || state.hydratedPrograms.has(majorId) ||
+      (summary.catalog_status === "catalog-only" && !summary.official_plan_view_available)) {
     return summary;
   }
   if (state.programDetailRequests.has(majorId)) {
@@ -2230,10 +2260,13 @@ async function start() {
   if (!isNoSelection() && !isCatalogOnly() && !isNoPrograms()) await loadProgress();
   saveStatus.textContent = textFor("localSaveIntro");
   render();
+  document.querySelector("#plannerLoading").hidden = true;
 }
 
 start().catch(() => {
-  progressText.textContent = "تعذر تحميل البيانات";
+  const status = document.querySelector("#plannerLoading");
+  status.querySelector('[lang="ar"]').textContent = "تعذر تحميل بيانات البرامج. حاول تحديث الصفحة.";
+  status.querySelector('[lang="en"]').textContent = "Could not load program data. Try refreshing the page.";
 });
 
 
@@ -2289,7 +2322,7 @@ const uiLanguageToggle = document.querySelector("#languageToggle");
 const uiText = {
   ar: {
     button: "EN", menu: "القائمة", dir: "rtl", pageTitle: "مخطط المقررات الجامعية", brand: "مخطط المقررات", brandSmall: "King Abdulaziz University Planner", brandAria: "مخطط المقررات", navAria: "التنقل الرئيسي", home: "الرئيسية", planner: "المخطط الدراسي", sources: "المصادر الرسمية",
-    heroKicker: "مخطط أكاديمي للطلاب", heroTitleFirst: "خطّط لمسيرتك الجامعية", heroTitleSecond: "بكل وضوح وثقة", heroText: "اختر تخصصك، حدّد المواد التي أنجزتها، وتعرّف على المواد المتاحة والمتطلبات المتبقية حتى التخرج.",
+    heroKicker: "أداة طلابية مستقلة", heroTitleFirst: "مخطط المقررات", heroTitleSecond: "جامعة الملك عبدالعزيز", heroText: "اختر تخصصك، حدّد المواد التي أنجزتها، وتعرّف على المواد المتاحة والمتطلبات المتبقية حتى التخرج.",
     start: "ابدأ التخطيط", review: "استكشف التخصصات", progress: "التقدم", faculties: "الكليات", programs: "البرامج",
     save: "حفظ التقدم", reset: "إعادة ضبط التقدم", export: "تصدير التقدم", import: "استيراد التقدم", faculty: "الكلية", major: "التخصص",
     courses: "المقررات", clear: "مسح", search: "ابحث برمز المقرر أو الاسم", completed: "مكتمل", available: "متاح", blocked: "محجوب",
@@ -2298,7 +2331,7 @@ const uiText = {
   },
   en: {
     button: "ع", menu: "Menu", dir: "ltr", pageTitle: "University Course Planner", brand: "Course Planner", brandSmall: "King Abdulaziz University Planner", brandAria: "Course Planner", navAria: "Main navigation", home: "Home", planner: "Study planner", sources: "Official sources",
-    heroKicker: "Academic planning for students", heroTitleFirst: "Plan your university journey", heroTitleSecond: "with clarity and confidence", heroText: "Choose your major, mark completed courses, and understand what is available and what remains before graduation.",
+    heroKicker: "Independent student project", heroTitleFirst: "Academic Planner", heroTitleSecond: "King Abdulaziz University", heroText: "Choose your major, mark completed courses, and see what you can take next and what remains before graduation.",
     start: "Start planning", review: "Explore majors", progress: "Progress", faculties: "Faculties", programs: "Programs",
     save: "Save progress", reset: "Reset progress", export: "Export progress", import: "Import progress", faculty: "Faculty", major: "Major",
     courses: "Courses", clear: "Clear", search: "Search by course code or name", completed: "Completed", available: "Available", blocked: "Blocked",

@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>مخطط المقررات الجامعية</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="design.css" />
   </head>
   <body>
+    <a class="skipLink" href="#mainContent"><span lang="ar">تخطّ إلى المحتوى</span><span lang="en">Skip to content</span></a>
     <header class="siteHeader">
       <div class="headerInner">
         <div class="brandCluster">
@@ -53,70 +55,28 @@
       </div>
     </header>
 
-    <main>
+    <main id="mainContent" tabindex="-1">
       <section id="home" class="heroSection">
         <div class="heroInner">
           <div class="heroCopy">
-            <p class="eyebrow">مخطط أكاديمي للطلاب</p>
-            <h1>خطّط لمسيرتك الجامعية<br /><em>بكل وضوح وثقة</em></h1>
+            <p class="eyebrow">أداة طلابية مستقلة</p>
+            <h1>مخطط المقررات<br /><em>جامعة الملك عبدالعزيز</em></h1>
             <p class="heroText">
               اختر تخصصك، حدّد المواد التي أنجزتها، وتعرّف على المواد المتاحة والمتطلبات المتبقية حتى التخرج.
             </p>
             <div class="heroActions">
-              <a class="primaryLink" href="#planner">ابدأ التخطيط <span aria-hidden="true">←</span></a>
+              <a class="primaryLink" href="#planner">ابدأ التخطيط</a>
               <a class="secondaryLink" href="#planner">استكشف التخصصات</a>
             </div>
           </div>
-          <div class="planningVisual" aria-hidden="true">
-            <div class="visualBadge">
-              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
-              <span id="progressText">0%</span>
-            </div>
-            <div class="visualLaptop">
-              <div class="visualScreen">
-                <div class="visualWindowDots"><i></i><i></i><i></i></div>
-                <div class="visualTitle" id="heroPlanLabel">الخطة الدراسية</div>
-                <div class="visualCourse"><span></span><i></i></div>
-                <div class="visualCourse"><span></span><i></i></div>
-                <div class="visualCourse short"><span></span><i></i></div>
-              </div>
-              <div class="visualBase"></div>
-            </div>
-            <div class="visualBooks">
-              <i></i><i></i><i></i>
-              <svg viewBox="0 0 64 40"><path d="M4 20 32 6l28 14-28 14L4 20Zm12 7v8m32-8v8M58 21v12" /></svg>
-            </div>
-            <div class="visualPlant">
-              <svg class="visualPlantArt" viewBox="0 0 120 170">
-                <ellipse class="plantGroundShadow" cx="60" cy="164" rx="31" ry="5" />
-                <g class="plantStems">
-                  <path d="M60 133C61 105 55 66 61 26" />
-                  <path d="M60 47C49 42 37 33 28 23M59 59C73 53 84 43 94 34" />
-                  <path d="M58 77C45 71 34 64 22 55M59 88C74 80 88 71 101 61" />
-                  <path d="M59 103C47 99 35 91 23 82M60 113C74 105 86 96 98 87" />
-                  <path d="M60 125C50 121 41 114 31 106M61 128C74 120 83 113 92 105" />
-                </g>
-                <g class="plantLeaves">
-                  <path class="plantLeaf plantLeafOne" d="M29 25C18 28 8 23 7 13C16 7 28 8 34 17C35 21 33 23 29 25Z" />
-                  <path class="plantLeaf plantLeafTwo" d="M91 36C96 24 108 18 116 23C116 34 109 43 99 45C95 44 93 41 91 36Z" />
-                  <path class="plantLeaf plantLeafThree" d="M25 59C14 66 3 60 2 50C10 42 22 41 30 49C32 53 29 57 25 59Z" />
-                  <path class="plantLeaf plantLeafFour" d="M98 66C105 53 116 52 119 59C118 71 111 78 102 78C98 76 96 72 98 66Z" />
-                  <path class="plantLeaf plantLeafFive" d="M26 86C14 91 5 86 6 76C15 69 26 71 33 79C33 83 30 85 26 86Z" />
-                  <path class="plantLeaf plantLeafSix" d="M94 91C101 80 112 79 117 86C115 97 107 103 98 102C94 99 92 95 94 91Z" />
-                  <path class="plantLeaf plantLeafSeven" d="M34 111C24 116 15 112 14 103C21 96 31 97 39 103C40 107 38 109 34 111Z" />
-                  <path class="plantLeaf plantLeafEight" d="M88 111C93 102 102 99 109 104C109 113 104 120 95 121C91 119 89 116 88 111Z" />
-                </g>
-                <g class="plantVeins">
-                  <path d="M32 18L15 14M94 35L111 27M29 51L10 51M101 65L115 60" />
-                  <path d="M31 80L12 77M97 91L112 86M37 105L20 103M91 109L105 105" />
-                </g>
-                <g class="plantPot">
-                  <path class="plantPotBody" d="M32 130C34 148 39 159 60 161C81 159 86 148 88 130Z" />
-                  <ellipse class="plantPotRim" cx="60" cy="130" rx="28" ry="6" />
-                  <ellipse class="plantPotInner" cx="60" cy="129" rx="23" ry="3" />
-                  <path class="plantPotHighlight" d="M41 136C42 145 45 151 50 154" />
-                </g>
-              </svg>
+          <div class="planIllustration" aria-hidden="true">
+            <div class="planSheet">
+              <div class="planSheetHead"><strong id="heroPlanLabel">الخطة الدراسية</strong><bdi id="progressText">0%</bdi></div>
+              <div class="planSheetRow"><i></i><span></span><span></span></div>
+              <div class="planSheetRow"><i></i><span></span><span></span></div>
+              <div class="planSheetRow"><i></i><span></span><span></span></div>
+              <div class="planSheetRow"><i></i><span></span><span></span></div>
+              <div class="planSheetRail"><i></i></div>
             </div>
           </div>
         </div>
@@ -152,17 +112,17 @@
         </div>
         <div class="featureBand">
           <article class="featureCard">
-            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h4l2 3 4-8 2 5h2" /></svg></span>
+            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20h14" /><path class="iconMove" d="M7 16v-3m5 3V9m5 7V5" /></svg></span>
             <h3>تابع تقدمك الدراسي</h3>
             <p>راقب الساعات المنجزة والمتبقية ونسبة التقدم في الخطة.</p>
           </article>
           <article class="featureCard">
-            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5 12 5l8 3.5-8 3.5-8-3.5Zm3 3v4.5c3 2 7 2 10 0v-4.5" /></svg></span>
+            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11v5c3 2 7 2 10 0v-5" /><path class="iconMove" d="M4 8.5 12 5l8 3.5-8 3.5-8-3.5ZM20 9v6" /></svg></span>
             <h3>اعرف موادك المتاحة</h3>
             <p>يوضّح لك النظام المواد التي يمكنك تسجيلها بناءً على المتطلبات السابقة.</p>
           </article>
           <article class="featureCard">
-            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10Zm6 4v2" /></svg></span>
+            <span class="featureIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3m-11 0h12v10H6V10Z" /><path class="iconDraw" pathLength="1" d="m9 15 2 2 4-4" /></svg></span>
             <h3>بياناتك محفوظة على جهازك</h3>
             <p>يمكنك استخدام المخطط محليًا دون الحاجة إلى تسجيل الدخول.</p>
           </article>
@@ -189,6 +149,25 @@
             <input id="importInput" class="srOnly" type="file" accept="application/json,.json" />
           </div>
         </header>
+
+        <p id="plannerLoading" class="plannerLoading" role="status"><span lang="ar">جارٍ تحميل الكليات والبرامج…</span><span lang="en">Loading faculties and programs…</span></p>
+        <section class="majorStrip" aria-label="اختيار البرنامج">
+          <div class="majorStripIntro">
+            <div>
+              <p class="eyebrow">البرنامج الدراسي</p>
+              <h3>اختر الكلية والتخصص</h3>
+            </div>
+            <span id="majorStatus" class="majorStatus"></span>
+          </div>
+          <div class="selectField">
+            <label for="facultySelect">الكلية</label>
+            <select id="facultySelect"></select>
+          </div>
+          <div class="selectField">
+            <label for="majorSelect">التخصص</label>
+            <select id="majorSelect"></select>
+          </div>
+        </section>
 
         <section class="privacyNotice" aria-label="تنبيه الخصوصية">
           <span class="privacyNoticeIcon" aria-hidden="true">i</span>
@@ -246,24 +225,6 @@
               <article class="metric metricBlocked"><span>محجوب</span><strong id="blockedCount">0</strong></article>
               <article class="metric metricTotal"><span>إجمالي المقررات</span><strong id="totalCourseCount">0</strong></article>
             </div>
-          </div>
-        </section>
-
-        <section class="majorStrip" aria-label="اختيار البرنامج">
-          <div class="majorStripIntro">
-            <div>
-              <p class="eyebrow">البرنامج الدراسي</p>
-              <h3>اختر الكلية والتخصص</h3>
-            </div>
-            <span id="majorStatus" class="majorStatus"></span>
-          </div>
-          <div class="selectField">
-            <label for="facultySelect">الكلية</label>
-            <select id="facultySelect"></select>
-          </div>
-          <div class="selectField">
-            <label for="majorSelect">التخصص</label>
-            <select id="majorSelect"></select>
           </div>
         </section>
 
@@ -438,5 +399,6 @@
     <script src="credit-display.js"></script>
     <script src="level-normalization.js"></script>
     <script src="app.js"></script>
+    <script src="design-motion.js" defer></script>
   </body>
 </html>

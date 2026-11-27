@@ -1,0 +1,300 @@
+/* Planner presentation: local fonts, semantic surfaces, and motion tokens. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic"; src: url("fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0600-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic"; src: url("fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap;
+  unicode-range: U+0600-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic"; src: url("fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap;
+  unicode-range: U+0600-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: Alexandria; src: url("fonts/alexandria-arabic.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0600-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+:root {
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", Tahoma, sans-serif;
+  --font-english: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --design-radius: 16px;
+  --design-control: 12px;
+  --design-pill: 999px;
+  --design-ease: cubic-bezier(.22, 1, .36, 1);
+  --design-speed: 240ms;
+  --design-shadow: 0 1px 2px rgb(7 32 22 / .05), 0 10px 24px rgb(7 32 22 / .07);
+  --design-forest: #07513b;
+  --design-sage: #d9f1e4;
+  --design-accent: #c5a15b;
+  --design-interactive: #006c45;
+}
+:root[data-theme="dark"] {
+  --design-forest: #103c2f;
+  --design-interactive: #95dfb9;
+  --design-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 10px 24px rgb(0 0 0 / .22);
+}
+
+html { scroll-behavior: auto; }
+body, [lang="ar"] { font-family: var(--font-arabic); }
+html[lang="en"] body, [lang="en"]:not(html) { font-family: var(--font-english); }
+body { background: var(--color-bg); }
+body::before { display: none; }
+body :is(h1,h2,h3,h4,.brand strong,.brand small,.summaryCard strong,.plannerShell .metric strong) { letter-spacing: 0; }
+body :focus-visible { outline: 2px solid var(--design-interactive); outline-offset: 3px; }
+button, input, select, textarea { font-family: inherit; }
+:where(.heroInner, .plannerShell, .sourceSection, .feedbackSection) { min-inline-size: 0; }
+.skipLink {
+  position: fixed;
+  inset-block-start: 8px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  transform: translateY(-150%);
+  border-radius: var(--design-control);
+  background: var(--color-surface);
+  color: var(--design-interactive);
+}
+.skipLink:focus { transform: none; }
+html[lang="ar"] .skipLink [lang="en"], html[lang="en"] .skipLink [lang="ar"] { display: none; }
+
+.siteHeader {
+  border-block-end: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+}
+.siteHeader::after, .siteFooter::before { background: var(--design-accent); }
+.siteHeader.isScrolled { box-shadow: var(--design-shadow); }
+.siteHeader .brandMark { box-shadow: none; }
+.siteHeader :is(.headerControl, .accountButton) { min-block-size: 44px; border-radius: var(--design-pill); }
+.siteHeader :is(.headerControl,.accountButton) { min-inline-size: 44px; }
+.siteHeader .headerControl:hover { background: var(--color-primary-soft); }
+.siteHeader .siteNav .navLink { min-block-size: 44px; border-radius: var(--design-pill); }
+.siteHeader .siteNav .navLink.active {
+  background: var(--color-primary-soft); color: var(--design-interactive); box-shadow: none;
+}
+@media (min-width: 1025px) {
+  .siteHeader .siteNav {
+    padding: 3px; border: 1px solid var(--color-border); border-radius: var(--design-pill);
+    background: var(--color-field); box-shadow: var(--design-shadow);
+  }
+}
+
+/* Full-width identity band, with a study sheet rather than a generic device mockup. */
+.heroSection {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  background-color: var(--design-forest);
+  background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.heroSection .heroInner {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
+  max-width: 1240px;
+  width: 100%;
+  min-height: 490px;
+  gap: 48px;
+  align-items: center;
+  margin: auto;
+  padding: 64px 32px 72px;
+  border: 0; border-radius: 0; box-shadow: none; background: none;
+  overflow: visible;
+}
+.heroSection .heroInner::before, .heroSection .heroInner::after { display: none; }
+.heroSection .heroCopy { padding: 0; max-width: none; }
+.heroSection .heroCopy .eyebrow {
+  border: 1px solid rgb(255 255 255 / .36); color: #fff;
+  background: rgb(255 255 255 / .08); border-radius: var(--design-pill);
+}
+.heroSection .heroCopy .eyebrow::before { background: #ebcc8b; }
+.heroSection .heroCopy h1 {
+  margin: 17px 0 14px; color: #fff; font-size: 58px; line-height: 1.22;
+  font-weight: 700; text-wrap: balance; letter-spacing: 0;
+}
+html[lang="ar"] .heroSection h1 { font-family: Alexandria, var(--font-arabic); }
+.heroSection h1 em {
+  display: inline-block; color: var(--design-sage); font-size: .58em; font-style: normal;
+  background: none; -webkit-text-fill-color: currentColor;
+}
+.heroSection .heroText { max-width: 54ch; color: #e0f2e8; font-size: 17px; line-height: 1.75; }
+.heroSection .heroActions { margin-block-start: 24px; }
+.heroSection .heroActions :is(.primaryLink,.secondaryLink) {
+  border-radius: var(--design-pill); min-block-size: 52px; padding-inline: 23px; box-shadow: none;
+}
+.heroSection .heroActions .primaryLink { background: #fff; border-color: #fff; color: #0a4835; }
+.heroSection .heroActions .secondaryLink { background: transparent; color: #fff; border-color: #a5ccba; }
+.heroSection .heroActions .primaryLink:hover { background: #e1f3e9; color: #0a4835; }
+.heroSection .heroActions .secondaryLink:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.heroSection :is(a,button):focus-visible { outline-color: #fff; }
+.heroActions .primaryLink::after { content: "\2190"; margin-inline-start: 6px; }
+html[dir="ltr"] .heroActions .primaryLink::after { content: "\2192"; }
+
+.planIllustration { display: grid; place-items: center; padding: 18px 22px 20px; }
+.planSheet {
+  position: relative; isolation: isolate;
+  display: grid;
+  inline-size: min(100%, 360px);
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transform: rotate(-4deg);
+  box-shadow: 8px 10px 0 -1px rgb(222 244 231 / .50),
+    16px 20px 0 -2px rgb(222 244 231 / .24), 22px 30px 44px rgb(0 18 11 / .38);
+}
+html[dir="ltr"] .planSheet { transform: rotate(4deg); }
+.planSheetHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-block-end: 16px; font-size: 19px;
+}
+.planSheetHead bdi {
+  padding: 3px 10px; color: var(--design-interactive);
+  background: var(--color-primary-soft); border-radius: var(--design-pill); font-size: 14px; font-weight: 700;
+}
+.planSheetRow {
+  display: grid; grid-template-columns: 24px 1fr 40px; gap: 12px; align-items: center;
+  min-block-size: 44px; border-block-start: 1px solid var(--color-divider);
+}
+.planSheetRow i { inline-size: 19px; block-size: 19px; border: 1px solid var(--color-border-strong); border-radius: 5px; }
+.planSheetRow:nth-child(2) i, .planSheetRow:nth-child(3) i { background: #17674d; border-color: #17674d; }
+.planSheetRow:nth-child(2) i::after, .planSheetRow:nth-child(3) i::after {
+  content: ""; display: block; margin: 4px 5px; inline-size: 5px; block-size: 8px;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.planSheetRow span { display: block; block-size: 7px; background: var(--color-border); border-radius: 12px; }
+.planSheetRow span:first-of-type { inline-size: 74%; }
+.planSheetRow:nth-child(even) span:first-of-type { inline-size: 90%; }
+.planSheetRail { block-size: 5px; margin-block-start: 12px; background: var(--color-divider); border-radius: 10px; }
+.planSheetRail i { display: block; inline-size: var(--sheet-progress, 0%); block-size: 100%; background: #318563; border-radius: inherit; transition: inline-size 380ms var(--design-ease); }
+
+.homeSummary { margin-block-start: 24px; }
+.homeSummary .summaryCard {
+  border-radius: var(--design-radius); border-color: var(--color-border);
+  box-shadow: var(--design-shadow); background: var(--color-surface);
+}
+.homeSummary .summaryCard::after { display: none; }
+.homeSummary .summaryCard strong { font-family: var(--font-english); font-variant-numeric: tabular-nums; }
+.featureSection .sectionIntro h2::after, .plannerHeader h2::after {
+  content: ""; display: block; inline-size: 44px; block-size: 3px;
+  margin-block-start: 14px; border-radius: var(--design-pill); background: var(--design-accent);
+}
+.featureSection .sectionIntro { text-align: center; }
+.featureSection .sectionIntro h2::after { margin-inline: auto; }
+.featureSection .featureBand { gap: 16px; border: 0; background: none; box-shadow: none; }
+.featureSection .featureCard {
+  padding: 22px; border: 1px solid var(--color-border);
+  border-radius: var(--design-radius); background: var(--color-surface); box-shadow: var(--design-shadow);
+}
+.featureSection .featureIcon {
+  background: var(--color-primary-soft); color: var(--design-interactive); border-radius: var(--design-control);
+}
+.featureIcon svg :is(path,polyline,line) {
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: transform 320ms var(--design-ease), stroke-dashoffset 420ms var(--design-ease);
+  transform-box: fill-box; transform-origin: center;
+}
+@media (hover: hover) {
+  .featureCard:hover .featureIcon .iconMove { transform: translateY(-3px); }
+  .featureCard:hover .featureIcon .iconDraw { stroke-dashoffset: 0; }
+}
+.featureCard:focus-within .featureIcon .iconMove, .featureCard:active .featureIcon .iconMove { transform: translateY(-3px); }
+.featureIcon .iconDraw { stroke-dashoffset: .52; }
+.featureCard:focus-within .featureIcon .iconDraw, .featureCard:active .featureIcon .iconDraw { stroke-dashoffset: 0; }
+
+.plannerShell { --planner-radius: var(--design-radius); --planner-shadow: var(--design-shadow); }
+.plannerShell .plannerHeader h2 { font-size: 34px; letter-spacing: 0; }
+.plannerShell :is(.majorStrip, .degreeProgressCard, .plannerOnboarding, .courseCatalog, .plannerContext) {
+  border-color: var(--color-border); border-radius: var(--design-radius);
+}
+.plannerShell .majorStrip { padding-block: 20px; background: var(--color-surface); border-block-start: 3px solid var(--design-accent); }
+.officialPlanSection, .officialPlanBanner { border-radius: var(--design-radius); }
+.officialPlanSection h3 { background: var(--color-surface-muted); }
+.officialPlanCourse { overflow-wrap: anywhere; }
+.officialPlanProvenance a, .officialPlanIdentity .code { color: var(--design-interactive); }
+.plannerShell :is(.majorStrip,.plannerControlBar) :is(select,input) {
+  font-size: 16px; min-block-size: 46px; border-radius: var(--design-control);
+  color: var(--color-text); background-color: var(--color-field);
+  border-color: var(--color-border-strong);
+}
+.plannerShell select:not(:disabled):hover, .plannerShell input:not(:disabled):hover { border-color: var(--design-interactive); }
+.plannerShell .toolbarActions button, .plannerShell :is(.levelToggle,.statusFilter,.statusTab,.contextViewAll,.filterClearButton,.courseDetailsToggle) {
+  min-block-size: 44px; border-radius: var(--design-pill);
+}
+.plannerShell :is(.plannerMetrics .metric strong,.degreeCreditSummary strong,.degreeProgressHead strong,.creditValue,.code) {
+  font-family: var(--font-english); font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.plannerShell .courseNameSecondary { font-family: var(--font-english); font-size: 12px; }
+.plannerShell .courseIdentityCell .courseNamePrimary { font-size: 14px; font-weight: 600; }
+.plannerShell .studyPlanHeader { background: var(--color-surface-muted); }
+.plannerShell .studyPlanHeader span { font-size: 12px; }
+.plannerShell .studyPlanTable { border-radius: var(--design-control); }
+.plannerShell .studyPlanTable tbody tr.selectedRow { background: var(--color-done-soft); }
+.plannerShell .studyPlanTable tbody tr:focus-within { background: var(--color-primary-soft); }
+.plannerShell .courseCheckTarget { inline-size: 44px; block-size: 44px; }
+.plannerShell .courseStatusBadge { border-radius: var(--design-pill); }
+.plannerShell .courseStatusBadge:is(.available,.completed) { color: var(--design-interactive); }
+.plannerShell .courseItem { border-radius: var(--design-control); background: var(--color-surface-muted); }
+.plannerShell .courseItem .name { font-size: 14px; }
+.plannerShell .degreeProgressBar i, .summaryProgressBar i { transition: width 380ms var(--design-ease); }
+.levelBody { display: flow-root; }
+.levelBody[hidden] { display: none; }
+.levelToggle::after { content: ""; display: inline-block; margin-inline-start: 7px; inline-size: 6px; block-size: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform var(--design-speed) var(--design-ease); }
+.levelToggle[aria-expanded="true"]::after { transform: rotate(225deg); }
+.plannerLoading {
+  padding: 12px 16px; border-radius: var(--design-control);
+  background: var(--color-primary-soft); color: var(--design-interactive); font-size: 14px;
+}
+html[lang="en"] .plannerLoading [lang="ar"], html[lang="ar"] .plannerLoading [lang="en"] { display: none; }
+.sourceSection, .feedbackSection { border-radius: var(--design-radius); }
+.feedbackSection .feedbackButton { border-radius: var(--design-pill); min-block-size: 44px; }
+
+@media (max-width: 900px) {
+  .heroSection .heroInner { gap: 20px; padding: 48px 24px 56px; min-height: 410px; }
+  .heroSection .heroCopy h1 { font-size: 44px; }
+  .planIllustration { padding-inline: 14px; }
+}
+@media (max-width: 680px) {
+  .heroSection .heroInner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 12px; padding: 36px 16px 38px; }
+  .heroSection .heroCopy { text-align: center; }
+  .heroSection .heroCopy h1 { font-size: 38px; margin-block: 12px; }
+  .heroSection .heroText { margin-inline: auto; font-size: 15px; }
+  .heroSection .heroActions { justify-content: center; margin-block-start: 16px; gap: 8px; }
+  .heroSection .heroActions :is(.primaryLink,.secondaryLink) { padding-inline: 14px; min-block-size: 46px; }
+  .planSheet { inline-size: min(100%, 240px); padding: 12px 15px; }
+  .planSheetHead { font-size: 15px; padding-block-end: 7px; }
+  .planSheetRow { min-block-size: 24px; grid-template-columns: 19px 1fr 28px; }
+  .planSheetRow i { scale: .78; }
+  .planSheetRail { margin-block-start: 7px; }
+  .plannerShell .plannerHeader h2 { font-size: 26px; }
+  .plannerShell :is(.statusTab,.statusFilter) { white-space: normal; }
+}
+@media (max-width: 390px) {
+  .siteHeader .headerInner { width: 100%; padding-inline: 10px; }
+  .siteHeader .brand { gap: 6px; }
+  .siteHeader .brand small { display: none; }
+  .siteHeader .brand strong { font-size: 12px; white-space: normal; overflow: visible; line-height: 1.2; }
+  .siteHeader .brandMark { flex: 0 0 30px; inline-size: 30px; block-size: 30px; }
+  .siteHeader .headerActions { gap: 3px; flex-shrink: 0; }
+  .heroSection .heroCopy h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .featureIcon .iconDraw { stroke-dashoffset: 0; }
+}
