@@ -3,6 +3,22 @@
   const mouse = matchMedia("(hover: hover) and (pointer: fine)");
   const header = document.querySelector(".siteHeader");
   const menu = document.querySelector("#menuToggle");
+  // The SVG transitions keep their current position when hover is interrupted.
+  for (const card of document.querySelectorAll(".featureCard")) {
+    let touchTimer;
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch" && !reduced.matches) card.setAttribute("data-icon-active", "");
+    });
+    card.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "touch") card.removeAttribute("data-icon-active");
+    });
+    card.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch" || reduced.matches) return;
+      clearTimeout(touchTimer);
+      card.setAttribute("data-icon-active", "");
+      touchTimer = setTimeout(() => card.removeAttribute("data-icon-active"), 700);
+    }, { passive: true });
+  }
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && document.body.classList.contains("menuOpen")) {
       menu?.click();
